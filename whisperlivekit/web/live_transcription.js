@@ -9,6 +9,7 @@ let websocket = null;
 let recorder = null;
 let chunkDuration = 100;
 let websocketUrl = "ws://localhost:8000/asr";
+// let websocketUrl = "wss://piyazon-asr-streaming-server.hf.space/asr";
 let userClosing = false;
 let wakeLock = null;
 let startTime = null;
@@ -188,6 +189,7 @@ if (isExtension) {
     protocol = window.location.protocol === "https:" ? "wss" : "ws";
 }
 const defaultWebSocketUrl = `${protocol}://${host}${port ? ":" + port : ""}/asr`;
+// const defaultWebSocketUrl = "wss://piyazon-asr-streaming-server.hf.space/asr";
 
 // Populate default caption and input
 if (websocketDefaultSpan) websocketDefaultSpan.textContent = defaultWebSocketUrl;
